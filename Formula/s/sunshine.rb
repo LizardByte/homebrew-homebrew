@@ -54,12 +54,12 @@ class Sunshine < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/lizardbyte/homebrew"
-    rebuild 8
-    manifest_sha256 "a5b6a1d8ca1a8fae28e05b296dffc04b149a252a9b1deca8be612215d3baa3ce"
-    sha256 arm64_tahoe:   "65c8ce3ed1f2836517fbd2d6acf3da53f90965c9d224357ec49ed37752d2e379"
-    sha256 arm64_sequoia: "7b2f12d753955191aa49a1874f797e64d572b1570866a2b6d39214a1d831586b"
-    sha256 arm64_linux:   "e4d4b5f23cb7629e6e7f22c165ff9ac5e981fa9d15b9fee4cf3d42e2d54d1d7b"
-    sha256 x86_64_linux:  "78d62c8f67c0dee31e69ea4d772477a89480c0bad6a93888d063eec38badb105"
+    rebuild 9
+    manifest_sha256 "cbcd7f4a14dd28c73a8a3a3556d7f58a55c832f11b3c043c953f49ac49d30408"
+    sha256 arm64_tahoe:   "257d5ed8717ffe64edfa3126d64cef7b2356829f7e83d20cec5f91bfc50d43c4"
+    sha256 arm64_sequoia: "b58dba395d7d78fd5c1fadab6ce95d97ca52d5f23813063dab8936216680324b"
+    sha256 arm64_linux:   "95bbe25e94c982dc3039db3a340f08973f49e3039556e91f454625d319a2b604"
+    sha256 x86_64_linux:  "1436d022a664c6a134c304e7f8218f25fcbb182e58a7aac042bc4a847cad7941"
   end
 
   option "with-docs", "Enable docs build"
@@ -587,4 +587,4 @@ class Sunshine < Formula
     end
   end
 end
-# rebuild: 1795340174
+# rebuild: 1795946791
