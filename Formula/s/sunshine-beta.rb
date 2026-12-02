@@ -43,6 +43,11 @@ class SunshineBeta < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/lizardbyte/homebrew"
+    manifest_sha256 "326827770985320fc85f06fc068fcb652d41a41f37f84a99e532336e4ab98d8b"
+    sha256 arm64_tahoe:   "3dfcca58eae0f14b012bd6fb87456e532361c34601beb56a99b25fd23cc31aea"
+    sha256 arm64_sequoia: "2797df1bf15d6f2156195cdb75340772622bfc9906231e254792a21108798015"
+    sha256 arm64_linux:   "250a7a6404ba276f73c9e2b824e078a70eb3ac4385ad0bdbfa802b6502648bd2"
+    sha256 x86_64_linux:  "58133ff1d2367bed149df53699a6bc2745c46d58f54dcead3f2738e2b6004140"
   end
 
   option "with-docs", "Enable docs build"
