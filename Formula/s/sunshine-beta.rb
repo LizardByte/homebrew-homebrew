@@ -20,8 +20,8 @@ class SunshineBeta < Formula
   desc "Self-hosted game stream host for Moonlight"
   homepage "https://sunshine.lizardbyte.dev"
   url "https://github.com/SunshineStream/Sunshine.git",
-    tag:      "v2026.1205.172947",
-    revision: "13ca613c57c41140b4c3185f8d42dfee3b44315e"
+    tag:      "v2026.1206.211850",
+    revision: "4126fbef620ea656c08acc30f2e9b6158873756f"
   license all_of: ["GPL-3.0-only"]
   head "https://github.com/SunshineStream/Sunshine.git", branch: "master"
 
@@ -43,11 +43,11 @@ class SunshineBeta < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/lizardbyte/homebrew"
-    manifest_sha256 "d890b81de7a4a90e37d95bddff5395f3d76e9ead8e0da54a0a96696d5d1e5893"
-    sha256 arm64_tahoe:   "71ad8879d3debc1bc2da9e1c2ac5e54af771c27d4c3ef9d8c69a648c894848aa"
-    sha256 arm64_sequoia: "79cee416c3d539b5df00332a42c888065d736e20b22263a26c99fe644a5b405d"
-    sha256 arm64_linux:   "f135d2381a5e552e00b217afccad24110a01f787bc4e0541c48154f3c4ae68ff"
-    sha256 x86_64_linux:  "eba4b24c0565853ec023cd92e9ef868581c9585354370425e4befcadff1cd2f5"
+    manifest_sha256 "2ceef8777f1d104c564292fd62b08c51a7ff24ec9c007c89decee865e4628750"
+    sha256 arm64_tahoe:   "4518b7b4dc432616909132f36d91a867b538cab6943b265ca1ad2ebf5dfa2360"
+    sha256 arm64_sequoia: "16ef656ca0e83b7c042d03299dd28d0f7247970a826878eaea52881ba3222369"
+    sha256 arm64_linux:   "acc5022d9346f1b175bc2fc6a3494306aea45b7a6fe691eedc2c344df15edbc3"
+    sha256 x86_64_linux:  "8c89c9b4a341945d3726a46765d466e258e72df517bcd22f257300837350aaeb"
   end
 
   option "with-docs", "Enable docs build"
@@ -64,7 +64,6 @@ class SunshineBeta < Formula
   depends_on "pkgconf" => :build
   depends_on "boost"
   depends_on "curl"
-  depends_on "icu4c@79"
   depends_on "miniupnpc"
   depends_on "openssl@4"
   depends_on "opus"
@@ -145,8 +144,8 @@ class SunshineBeta < Formula
   ## @brief Configure build metadata, the Linux compiler, and the glad Python environment.
   def setup_build_environment
     ENV["BRANCH"] = ""
-    ENV["BUILD_VERSION"] = "2026.1205.172947"
-    ENV["COMMIT"] = "13ca613c57c41140b4c3185f8d42dfee3b44315e"
+    ENV["BUILD_VERSION"] = "2026.1206.211850"
+    ENV["COMMIT"] = "4126fbef620ea656c08acc30f2e9b6158873756f"
 
     if OS.linux?
       # Use GCC because gcov from llvm cannot handle our paths
@@ -421,18 +420,6 @@ class SunshineBeta < Formula
     else
       args << "-DBOOST_USE_STATIC=ON"
       ohai "Enabled statically linking Boost libraries"
-
-      unless formula_any_version_installed?("icu4c")
-        odie <<~EOS
-          icu4c must be installed to link against static Boost libraries,
-          either install icu4c or use brew install sunshine --with-static-boost instead
-        EOS
-      end
-      ENV.append "CXXFLAGS", "-I#{formula_opt_include("icu4c")}"
-      icu4c_lib_path = formula_opt_lib("icu4c").to_s
-      ENV.append "LDFLAGS", "-L#{icu4c_lib_path}"
-      ENV["LIBRARY_PATH"] = icu4c_lib_path
-      ohai "Linking against ICU libraries at: #{icu4c_lib_path}"
     end
 
     add_cuda_args(args)
