@@ -14,14 +14,15 @@ class SunshineBeta < Formula
   GCC_FORMULA = "gcc@#{GCC_VERSION}".freeze
   LLVM_PROFILE_FILE_ENV = "LLVM_PROFILE_FILE".freeze
   TEST_BINARY = "test_sunshine".freeze
+  TEST_FFMPEG_FILE = "ffmpeg".freeze
   TEST_RESULTS_XML = "tests/test_results.xml".freeze
   IS_UPSTREAM_REPO = ENV.fetch("GITHUB_REPOSITORY", "") == "SunshineStream/Sunshine"
 
   desc "Self-hosted game stream host for Moonlight"
   homepage "https://sunshine.lizardbyte.dev"
   url "https://github.com/SunshineStream/Sunshine.git",
-    tag:      "v2026.1207.184055",
-    revision: "1c4049cba6c6dc21d366d3bf481f298b82775e63"
+    tag:      "v2026.1208.44423",
+    revision: "dd2d240ce5d2ef1f01292c0175d55893803add71"
   license all_of: ["GPL-3.0-only"]
   head "https://github.com/SunshineStream/Sunshine.git", branch: "master"
 
@@ -43,11 +44,6 @@ class SunshineBeta < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/lizardbyte/homebrew"
-    manifest_sha256 "abda703adf820e71b2fee4ecd342209066368dca325b8af75fd61e4c0f2504ab"
-    sha256 arm64_tahoe:   "8af713db7b835d110df14a5b4415dc152a1adc5c56e326dde7fda3aa13b10f79"
-    sha256 arm64_sequoia: "41ca2072f7132602cb9e6509b8b6ce63cf1a44c80df8815b6de3dc4ff2923ebf"
-    sha256 arm64_linux:   "12d596e879d1887b27c20ff3b1edb7d6c0cf774adeda19b3c0b8ad58e6b109d4"
-    sha256 x86_64_linux:  "b0d3571cd42ee109abbbcd99e82230f737ef4f6b716fd83b3727fb1b51387470"
   end
 
   option "with-docs", "Enable docs build"
@@ -144,8 +140,8 @@ class SunshineBeta < Formula
   ## @brief Configure build metadata, the Linux compiler, and the glad Python environment.
   def setup_build_environment
     ENV["BRANCH"] = ""
-    ENV["BUILD_VERSION"] = "2026.1207.184055"
-    ENV["COMMIT"] = "1c4049cba6c6dc21d366d3bf481f298b82775e63"
+    ENV["BUILD_VERSION"] = "2026.1208.44423"
+    ENV["COMMIT"] = "dd2d240ce5d2ef1f01292c0175d55893803add71"
 
     if OS.linux?
       # Use GCC because gcov from llvm cannot handle our paths
@@ -302,6 +298,12 @@ class SunshineBeta < Formula
     coverage_buildpath = OS.mac? ? buildpath.realpath : HOMEBREW_TEMP/"coverage"
     mkdir_p artifact_dir
     (artifact_dir/COVERAGE_BUILDPATH_FILE).write coverage_buildpath.to_s
+
+    # The round-trip tests decode with ffmpeg from the build-deps tools archive. Stage it with the
+    # test artifacts before the build tree is removed, so it stays out of the bottle.
+    ffmpeg_tools = buildpath.glob("build/_deps/ffmpeg-*/*-ffmpeg-tools/ffmpeg/bin/ffmpeg")
+    odie "Expected one FFmpeg tools executable, found #{ffmpeg_tools.length}" if ffmpeg_tools.length != 1
+    cp ffmpeg_tools.first, artifact_dir/TEST_FFMPEG_FILE, preserve: true
   end
 
   ## @brief Configure the bundled tests and platform coverage tooling.
