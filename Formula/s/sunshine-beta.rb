@@ -21,8 +21,8 @@ class SunshineBeta < Formula
   desc "Self-hosted game stream host for Moonlight"
   homepage "https://sunshine.lizardbyte.dev"
   url "https://github.com/SunshineStream/Sunshine.git",
-    tag:      "v2026.1213.143913",
-    revision: "070831821d7a96145ccaf2a9874c783e900b085b"
+    tag:      "v2026.1214.917",
+    revision: "0ed8e057611873a73e74a2e8653c4405a074b518"
   license all_of: ["GPL-3.0-only"]
   head "https://github.com/SunshineStream/Sunshine.git", branch: "master"
 
@@ -44,11 +44,11 @@ class SunshineBeta < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/lizardbyte/homebrew"
-    manifest_sha256 "630b4f7c59e6f6ef266eafaed5315bc058af8d94debc875f01dd23740058f7a1"
-    sha256 arm64_tahoe:   "0ee6d2bc034fff62dcb23affa5a5fa7969ba16a746b82892a9180774a886e769"
-    sha256 arm64_sequoia: "b033b473526d9583c4922a462d018c340ffb4b50e97bbe6f9fc00e30af2ea4d7"
-    sha256 arm64_linux:   "fada8d4d8ebb701ff2eb6a430341cb597811625f5095664ee982a29838df2597"
-    sha256 x86_64_linux:  "3ef04625787c1bfc0575a8c4ed54ee056b0edec8cee23f6bc71e9996020ed422"
+    manifest_sha256 "5f72ffbf83cdc4c9ed9cf734b8f8ea593f24e561b7960b5392abef50eb354ecb"
+    sha256 arm64_tahoe:   "5a4da79e9e8d5604c5d08e28b066299535df2a5314d6df9f5e0730e58ffae384"
+    sha256 arm64_sequoia: "ed6789a603d5ec2c0dba2239e711c340c3b21da817c09a7965283a0463a679f2"
+    sha256 arm64_linux:   "2ad9391434fbf4806a3af0b1e7e40600c1f53e488796f99c24c98cfed510a9cc"
+    sha256 x86_64_linux:  "b7018e4f0a4627f8a4eee088103f67445d048029dead6975e344f13736977bc4"
   end
 
   option "with-docs", "Enable docs build"
@@ -145,8 +145,8 @@ class SunshineBeta < Formula
   ## @brief Configure build metadata, the Linux compiler, and the glad Python environment.
   def setup_build_environment
     ENV["BRANCH"] = ""
-    ENV["BUILD_VERSION"] = "2026.1213.143913"
-    ENV["COMMIT"] = "070831821d7a96145ccaf2a9874c783e900b085b"
+    ENV["BUILD_VERSION"] = "2026.1214.917"
+    ENV["COMMIT"] = "0ed8e057611873a73e74a2e8653c4405a074b518"
 
     if OS.linux?
       # Use GCC because gcov from llvm cannot handle our paths
