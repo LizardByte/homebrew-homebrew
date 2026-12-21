@@ -21,8 +21,8 @@ class SunshineBeta < Formula
   desc "Self-hosted game stream host for Moonlight"
   homepage "https://sunshine.lizardbyte.dev"
   url "https://github.com/SunshineStream/Sunshine.git",
-    tag:      "v2026.1220.234147",
-    revision: "4db50200deef243ff031aca1b0b23b5af1cb993b"
+    tag:      "v2026.1221.45642",
+    revision: "2ad5224a79f5c89a9ca064d0c4a75efe81474338"
   license all_of: ["GPL-3.0-only"]
   head "https://github.com/SunshineStream/Sunshine.git", branch: "master"
 
@@ -44,11 +44,6 @@ class SunshineBeta < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/lizardbyte/homebrew"
-    manifest_sha256 "4536058dc3786f3768597023799c7189dd2b9f1613a8d909ecae5f62ae9f37db"
-    sha256 arm64_tahoe:   "d93b4939019ca4f3fb8a384d3c0a8e5cbd639f07c849dcd745a60a9d89de48ff"
-    sha256 arm64_sequoia: "c90eabf3dc0210f2458dd2b96e06a9af926725ab6f0cfab4c1bc6e8159b65b1f"
-    sha256 arm64_linux:   "a706c379ec8f9e9c713aba185eaba996da67354ec124c2b13148aaeb4e982936"
-    sha256 x86_64_linux:  "354e4d030e22c4404bdd6bfb5ffd7ded186db036dc70efe2c8e6061d19023339"
   end
 
   option "with-docs", "Enable docs build"
@@ -145,8 +140,8 @@ class SunshineBeta < Formula
   ## @brief Configure build metadata, the Linux compiler, and the glad Python environment.
   def setup_build_environment
     ENV["BRANCH"] = ""
-    ENV["BUILD_VERSION"] = "2026.1220.234147"
-    ENV["COMMIT"] = "4db50200deef243ff031aca1b0b23b5af1cb993b"
+    ENV["BUILD_VERSION"] = "2026.1221.45642"
+    ENV["COMMIT"] = "2ad5224a79f5c89a9ca064d0c4a75efe81474338"
 
     if OS.linux?
       # Use GCC because gcov from llvm cannot handle our paths
@@ -397,10 +392,12 @@ class SunshineBeta < Formula
       -DOPENSSL_ROOT_DIR=#{formula_opt_prefix("openssl@4")}
       -DSUNSHINE_ASSETS_DIR=sunshine/assets
       -DSUNSHINE_BUILD_HOMEBREW=ON
+      -DSUNSHINE_DEFAULT_UPDATE_SOURCE=homebrew
       -DSUNSHINE_PUBLISHER_NAME='LizardByte'
       -DSUNSHINE_PUBLISHER_WEBSITE='https://app.lizardbyte.dev'
       -DSUNSHINE_PUBLISHER_ISSUE_URL='https://app.lizardbyte.dev/support'
     ]
+    args << "-DSUNSHINE_DEFAULT_UPDATE_COMMAND=#{HOMEBREW_PREFIX}/bin/brew upgrade lizardbyte/homebrew/#{name}"
     if OS.linux?
       # GCC treats Homebrew's lib directory as implicit, so CMake omits its automatic rpath.
       # Keep curl's indirect dependencies ahead of incompatible system libraries when linking and running.
