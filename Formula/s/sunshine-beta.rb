@@ -21,8 +21,8 @@ class SunshineBeta < Formula
   desc "Self-hosted game stream host for Moonlight"
   homepage "https://sunshine.lizardbyte.dev"
   url "https://github.com/SunshineStream/Sunshine.git",
-    tag:      "v2026.1221.45642",
-    revision: "2ad5224a79f5c89a9ca064d0c4a75efe81474338"
+    tag:      "v2026.1222.2918",
+    revision: "93cf1bca8637a174084aaa37c15d9f86b8722a66"
   license all_of: ["GPL-3.0-only"]
   head "https://github.com/SunshineStream/Sunshine.git", branch: "master"
 
@@ -44,11 +44,6 @@ class SunshineBeta < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/lizardbyte/homebrew"
-    manifest_sha256 "4f3f86ba7f806ea5537e229642bb6cec2344b0209e0c3d58ed605466c720f70e"
-    sha256 arm64_tahoe:   "795186d93f03382f1947549d36207a8bfc2fc8a7e16743678ece486d382b61a9"
-    sha256 arm64_sequoia: "6d2de5b960ebaee7f3a5914980c7c9a4202a92a8f4963c3029163818d15a3806"
-    sha256 arm64_linux:   "2021651990103f622af7535b1367e22224a59d9a5b4b566a76719fac5dbfc1e4"
-    sha256 x86_64_linux:  "9de4ae755ef54b7d876993c753c26d6d42012a7746f6a8ff749c0bc0d04accda"
   end
 
   option "with-docs", "Enable docs build"
@@ -61,6 +56,7 @@ class SunshineBeta < Formula
   depends_on "cmake" => :build
   depends_on "doxygen" => :build if build.with? "docs"
   depends_on "graphviz" => :build if build.with? "docs"
+  depends_on "ninja" => :build
   depends_on "node" => :build
   depends_on "pkgconf" => :build
   depends_on "boost"
@@ -145,8 +141,8 @@ class SunshineBeta < Formula
   ## @brief Configure build metadata, the Linux compiler, and the glad Python environment.
   def setup_build_environment
     ENV["BRANCH"] = ""
-    ENV["BUILD_VERSION"] = "2026.1221.45642"
-    ENV["COMMIT"] = "2ad5224a79f5c89a9ca064d0c4a75efe81474338"
+    ENV["BUILD_VERSION"] = "2026.1222.2918"
+    ENV["COMMIT"] = "93cf1bca8637a174084aaa37c15d9f86b8722a66"
 
     if OS.linux?
       # Use GCC because gcov from llvm cannot handle our paths
@@ -260,6 +256,10 @@ class SunshineBeta < Formula
     ensure_artifact_exists coverage_report
   end
 
+  ## @brief Normalize one source record from a Makefiles or Ninja build.
+  ## @param record LCOV record without its end marker.
+  ## @param source_prefixes Absolute source directories to map to src/.
+  ## @return A repository-relative record, or nil for files outside src/.
   def relative_lcov_record(record, source_prefixes)
     lines = record.lines
     source_index = lines.index { |line| line.start_with?("SF:") }
@@ -267,9 +267,11 @@ class SunshineBeta < Formula
 
     source_path = Pathname.new(lines[source_index].delete_prefix("SF:").strip).cleanpath.to_s
     # Homebrew remaps the formula build path to ".". LLVM may then resolve that
-    # relative path from CMake's compilation directory at "build/tests".
+    # relative path from the generator's compilation directory under "build".
     relative_source_path = if source_path.start_with?("build/tests/src/")
       source_path.delete_prefix("build/tests/")
+    elsif source_path.start_with?("build/src/")
+      source_path.delete_prefix("build/")
     elsif source_path.start_with?("src/")
       source_path
     else
@@ -433,12 +435,12 @@ class SunshineBeta < Formula
 
     add_cuda_args(args)
 
-    system "cmake", "-S", ".", "-B", "build", "-G", "Unix Makefiles",
+    system "cmake", "-S", ".", "-B", "build", "-G", "Ninja",
             *standard_args,
             *args
 
-    system "make", "-C", "build"
-    system "make", "-C", "build", "install"
+    system "cmake", "--build", "build"
+    system "cmake", "--install", "build"
 
     install_test_fixtures
 
@@ -543,6 +545,9 @@ class SunshineBeta < Formula
         SF:build/tests/src/remapped_from_compile_dir.cpp
         DA:1,1
         end_of_record
+        SF:build/src/remapped_from_ninja_compile_dir.cpp
+        DA:1,1
+        end_of_record
         SF:src/relative.cpp
         DA:1,1
         end_of_record
@@ -561,6 +566,9 @@ class SunshineBeta < Formula
         DA:1,1
         end_of_record
         SF:src/remapped_from_compile_dir.cpp
+        DA:1,1
+        end_of_record
+        SF:src/remapped_from_ninja_compile_dir.cpp
         DA:1,1
         end_of_record
         SF:src/relative.cpp
