@@ -225,7 +225,7 @@ jobs:
           # Default to empty arrays
           NEEDS_LINUX=false
           NEEDS_MACOS=false
-          AVAILABLE_MACOS_RUNNERS=("macos-15" "macos-15-intel" "macos-26" "macos-26-intel")
+          AVAILABLE_MACOS_RUNNERS=("macos-15" "macos-26")
           MACOS_VERSIONS=()
 
           # Check each changed formula
@@ -295,8 +295,8 @@ jobs:
                           MACOS_VERSIONS+=("${AVAILABLE_MACOS_RUNNERS[@]}")
                           ;;
                         tahoe)
-                          # macOS 16 Tahoe, on both supported architectures
-                          MACOS_VERSIONS+=("macos-26" "macos-26-intel")
+                          # macOS 26 Tahoe
+                          MACOS_VERSIONS+=("macos-26")
                           ;;
                         *)
                           echo "  -> Unknown macOS version: ${version}, will use all macOS runners"
@@ -326,9 +326,7 @@ jobs:
           # Build the platform matrix
           # macOS version mapping to GitHub Actions runners:
           # - macos-15 = macOS 15.x Sequoia (arm64)
-          # - macos-15-intel = macOS 15.x Sequoia (x86_64)
           # - macos-26 = macOS 26.x Tahoe (arm64)
-          # - macos-26-intel = macOS 26.x Tahoe (x86_64)
           PLATFORMS="["
           if [ "${NEEDS_LINUX}" == "true" ]; then
             PLATFORMS="${PLATFORMS}\"ubuntu-${UBUNTU_VERSION}\","
@@ -343,7 +341,7 @@ jobs:
               done
             else
               # Otherwise use all available macOS runners
-              PLATFORMS="${PLATFORMS}\"macos-15\",\"macos-15-intel\",\"macos-26\",\"macos-26-intel\","
+              PLATFORMS="${PLATFORMS}\"macos-15\",\"macos-26\","
             fi
           fi
 
@@ -352,7 +350,7 @@ jobs:
 
           # If no platforms detected, default to all platforms
           if [ "${PLATFORMS}" == "]" ]; then
-            PLATFORMS="[\"ubuntu-${UBUNTU_VERSION}\",\"macos-15\",\"macos-15-intel\",\"macos-26\",\"macos-26-intel\"]"
+            PLATFORMS="[\"ubuntu-${UBUNTU_VERSION}\",\"macos-15\",\"macos-26\"]"
           fi
 
           echo "Platforms to test: ${PLATFORMS}"
