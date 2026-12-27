@@ -21,8 +21,8 @@ class SunshineBeta < Formula
   desc "Self-hosted game stream host for Moonlight"
   homepage "https://sunshine.lizardbyte.dev"
   url "https://github.com/SunshineStream/Sunshine.git",
-    tag:      "v2026.1227.23746",
-    revision: "d7ce2bdf4430017f2d0da71ec982e9f017320679"
+    tag:      "v2026.1227.43211",
+    revision: "c3b0557a244d398f4d3254bf086e66da9083f7ae"
   license all_of: ["GPL-3.0-only"]
   head "https://github.com/SunshineStream/Sunshine.git", branch: "master"
 
@@ -44,11 +44,6 @@ class SunshineBeta < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/lizardbyte/homebrew"
-    manifest_sha256 "afac8e5c80cca1a763e162ad582340c99d720959379fb66fe3ef19fc6e24b7b5"
-    sha256 arm64_tahoe:   "f65f8ffa4c4686d626b2e9fd269a0628b2b532f43f12e8704133f936239cab0e"
-    sha256 arm64_sequoia: "e5b0ead09ee064871105c6b7d8d8506c23f1a5276750f7bfebdfecac34aef187"
-    sha256 arm64_linux:   "31d1712965a7538447a9e99787e9914ee9ce794a6d544313f4c79c978c83e5a1"
-    sha256 x86_64_linux:  "05ac35d1b440d015fe8a8ac235ea817030329dc26d37eab12689d67b1038f5dc"
   end
 
   option "with-docs", "Enable docs build"
@@ -146,8 +141,8 @@ class SunshineBeta < Formula
   ## @brief Configure build metadata, the Linux compiler, and the glad Python environment.
   def setup_build_environment
     ENV["BRANCH"] = ""
-    ENV["BUILD_VERSION"] = "2026.1227.23746"
-    ENV["COMMIT"] = "d7ce2bdf4430017f2d0da71ec982e9f017320679"
+    ENV["BUILD_VERSION"] = "2026.1227.43211"
+    ENV["COMMIT"] = "c3b0557a244d398f4d3254bf086e66da9083f7ae"
 
     if OS.linux?
       # Use GCC because gcov from llvm cannot handle our paths
